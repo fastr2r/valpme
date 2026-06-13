@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Styles spécifiques pour l'export PDF via html2pdf */
+.pdf-export-mode {
+  padding: 0 !important;
+  background-color: white !important;
+  color: #1e293b !important;
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  overflow: visible !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.pdf-export-mode .prose h2 {
+  font-size: var(--pdf-title-size, 26px) !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  color: #0f172a !important;
+  font-family: ui-serif, Georgia, Cambria, serif !important;
+}
+
+.pdf-export-mode:not(.legacy-format) .prose h1:first-of-type {
+  display: none !important;
+}
+
+.pdf-export-mode.legacy-format .prose h2:first-of-type {
+  display: none !important;
+}
+
+.pdf-export-mode .prose h3,
+.pdf-export-mode .prose h4 {
+  font-size: calc(var(--pdf-title-size, 26px) * 0.65) !important;
+  margin-top: 24px !important;
+  margin-bottom: 12px !important;
+  padding: 8px 12px !important;
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  border: none !important;
+  border-left: 4px solid #4f46e5 !important;
+  border-radius: 2px 6px 6px 2px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-weight: 700 !important;
+}
+
+.pdf-export-mode .prose h4 {
+  font-size: calc(var(--pdf-title-size, 26px) * 0.55) !important;
+  background-color: transparent !important;
+  border-left: none !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+  padding: 4px 0 !important;
+}
+
+.pdf-export-mode strong {
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+.pdf-export-mode blockquote {
+  border-left: 4px solid #cbd5e1 !important;
+  background-color: #f8fafc !important;
+  padding: 16px 20px !important;
+  margin: 20px 0 !important;
+  font-style: italic !important;
+  color: #475569 !important;
+  border-radius: 0 8px 8px 0 !important;
+}
+
+.pdf-export-mode ul {
+  padding-left: 20px !important;
+  margin-bottom: 16px !important;
+}
+
+.pdf-export-mode p {
+  font-size: var(--pdf-body-size, 14px) !important;
+  line-height: 1.5 !important;
+  color: #1e293b !important;
+  margin-bottom: 12px !important;
+  margin-top: 0 !important;
+}
+
+.pdf-export-mode li {
+  font-size: var(--pdf-body-size, 14px) !important;
+  line-height: 1.5 !important;
+  color: #1e293b !important;
+  margin-bottom: 6px !important;
+  margin-top: 0 !important;
+}
+
+.pdf-export-mode .recharts-wrapper,
+.pdf-export-mode .avoid-break-inside {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.pdf-export-mode .recharts-responsive-container {
+  min-height: 300px !important;
+  width: 100% !important;
+}
+
+.pdf-export-mode .recharts-tooltip-wrapper {
+  display: none !important;
+}
+
+.pdf-export-mode canvas {
+  max-width: 100% !important;
+}
+
+.pdf-table-fixed table {
+  table-layout: fixed !important;
+}
+
+.pdf-export-mode thead {
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.pdf-export-mode thead tr {
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.pdf-export-mode th {
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.pdf-export-mode table {
+  width: 100% !important;
+  margin-top: 24px !important;
+  margin-bottom: 32px !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  border: 1px solid #e5e7eb !important;
+  break-inside: auto !important;
+  page-break-inside: auto !important;
+}
+
+.pdf-export-mode tr {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  page-break-after: auto !important;
+}
+
+.pdf-export-mode .prose {
+  overflow: visible !important;
+  page-break-inside: auto !important;
+}
+
+
+.pdf-export-mode th, .pdf-export-mode td {
+  border: 1px solid #e5e7eb !important;
+  padding: 12px 14px !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+
+.pdf-export-mode th {
+  background-color: #f8fafc !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  border-bottom: 2px solid #cbd5e1 !important;
+  font-size: 13px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.pdf-export-mode tr:nth-child(even) {
+  background-color: #fefefe !important;
+}
+
+.pdf-only {
+  display: none !important;
+}
+.pdf-export-mode .pdf-only {
+  display: block !important;
+}
+.pdf-export-mode .pdf-only.flex {
+  display: flex !important;
+}
+
+.pdf-export-mode .page-break-section {
+  break-before: page !important;
+  page-break-before: always !important;
+}
+
+.pdf-export-mode .pdf-page-height {
+  min-height: 265mm !important; /* Forces A4 full height for nice absolute positioning of footers */
+  box-sizing: border-box !important;
+}
+
+.alert-red {
+  background-color: #fef2f2;
+  border-left: 4px solid #ef4444;
+  color: #991b1b;
+  padding: 1rem;
+  margin: 1rem 0;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.alert-orange {
+  background-color: #fff7ed;
+  border-left: 4px solid #f97316;
+  color: #9a3412;
+  padding: 1rem;
+  margin: 1rem 0;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.alert-green {
+  background-color: #f0fdf4;
+  border-left: 4px solid #22c55e;
+  color: #166534;
+  padding: 1rem;
+  margin: 1rem 0;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+@media print {
+  @page {
+    margin: 15mm;
+    size: A4 portrait;
+  }
+
+  table {
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+  
+  tr, td, th {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .recharts-wrapper, .recharts-surface {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  pre, blockquote {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .avoid-break-inside {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
